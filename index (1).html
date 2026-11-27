@@ -1,0 +1,400 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"></head><body>
+<title>AirWise</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Sora:wght@500;600;700&display=swap">
+<style>
+/* Layout: one-column mobile app, hero summary first, bottom tab bar, content cards below. */
+:root{--bg:#eef3f0;--surf:#fff;--ink:#10231b;--mut:#4a5f55;--line:#d3dfd8;--forest:#0f3d2e;--forest2:#176046;--teal:#0f7f84;--tealbg:#dcf0f0;
+--ok:#14663a;--okbg:#dff3e6;--cau:#7a4a00;--caubg:#fdecc8;--avd:#9b1c1c;--avdbg:#fbdcdc;--info:#24506b;--infobg:#e1eef6;
+--fd:'Sora',system-ui,sans-serif;--fb:'Inter',system-ui,sans-serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0a1511;--surf:#122219;--ink:#e6f1ec;--mut:#a2b8ae;--line:#27392f;--forest:#0c3226;--teal:#52c4c6;--tealbg:#143a3b;--ok:#7fd9a2;--okbg:#14301f;--cau:#f2c673;--caubg:#3a2c0e;--avd:#ff9d9d;--avdbg:#411a1a;--info:#9fcbe6;--infobg:#142c3b;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0a1511;--surf:#122219;--ink:#e6f1ec;--mut:#a2b8ae;--line:#27392f;--forest:#0c3226;--teal:#52c4c6;--tealbg:#143a3b;--ok:#7fd9a2;--okbg:#14301f;--cau:#f2c673;--caubg:#3a2c0e;--avd:#ff9d9d;--avdbg:#411a1a;--info:#9fcbe6;--infobg:#142c3b;color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font:15px/1.55 var(--fb);padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:0 96px}
+.wrap{max-width:760px;margin:0 auto}
+header.top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 0 10px}
+.brand{font:700 20px var(--fd);letter-spacing:-.02em;color:var(--forest2);display:flex;align-items:center;gap:8px}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .brand{color:var(--teal)}}
+:root[data-theme="dark"] .brand{color:var(--teal)}
+h1,h2,h3{font-family:var(--fd);letter-spacing:-.01em;line-height:1.2;margin:0;text-wrap:balance}
+h2{font-size:18px}h3{font-size:15px}
+p{margin:0}
+.stack{display:flex;flex-direction:column;gap:14px}
+.card{background:var(--surf);border:1px solid var(--line);border-radius:14px;padding:16px;min-width:0}
+.mut{color:var(--mut)}.sm{font-size:13px}.xs{font-size:12px}
+.hero{background:var(--forest);color:#fff;border-radius:18px;padding:20px 18px;display:flex;flex-direction:column;gap:12px}
+.hero .mut{color:#b9d4c9}
+.aqi{font:700 64px/1 var(--fd);letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.sp{justify-content:space-between}
+.chip{display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:3px 10px;font-size:12px;font-weight:600;border:1px solid transparent;white-space:nowrap}
+.c-ok{background:var(--okbg);color:var(--ok)}.c-caution{background:var(--caubg);color:var(--cau)}.c-avoid{background:var(--avdbg);color:var(--avd)}.c-info{background:var(--infobg);color:var(--info)}.c-na{background:var(--line);color:var(--mut)}
+.cat{font-weight:700;font-size:14px;padding:4px 12px;border-radius:999px}
+.k0{background:#1f7a45;color:#fff}.k1{background:#e0b400;color:#1a1a1a}.k2{background:#f08a00;color:#1a1a1a}.k3{background:#c9302c;color:#fff}.k4{background:#7b2d8b;color:#fff}.k5{background:#7a1330;color:#fff}
+button,select,input{font:inherit;color:inherit}
+.btn{border:0;border-radius:10px;padding:10px 16px;font-weight:600;cursor:pointer;background:var(--teal);color:#fff;min-height:44px}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .btn{color:#06201f}}
+:root[data-theme="dark"] .btn{color:#06201f}
+.btn.alt{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.hero .btn{background:#fff;color:var(--forest)}
+.hero .btn.alt{background:transparent;color:#fff;border:1px solid #ffffff66}
+.pill{border:1px solid var(--line);background:var(--surf);border-radius:999px;padding:7px 13px;cursor:pointer;min-height:40px;font-size:14px}
+.pill[aria-pressed="true"],.pill[aria-checked="true"]{background:var(--forest2);color:#fff;border-color:var(--forest2)}
+:focus-visible{outline:3px solid #f5b700;outline-offset:2px}
+input[type=text],input[type=number],select{width:100%;border:1px solid var(--line);background:var(--surf);border-radius:10px;padding:10px 12px;min-height:44px}
+label{display:block;font-size:13px;font-weight:600;margin-bottom:4px}
+label.chk{display:flex;gap:10px;align-items:flex-start;font-weight:500;font-size:14px;margin:0;padding:6px 0}
+label.chk input{width:20px;height:20px;margin-top:2px;flex:none}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+nav.tabs{position:fixed;left:0;right:0;bottom:0;background:var(--surf);border-top:1px solid var(--line);display:flex;justify-content:center;padding:6px max(8px,env(safe-area-inset-right,0px)) calc(6px + env(safe-area-inset-bottom,0px)) max(8px,env(safe-area-inset-left,0px));z-index:5}
+nav.tabs div{display:flex;max-width:760px;width:100%;gap:4px}
+nav.tabs button{flex:1;border:0;background:none;padding:8px 2px;border-radius:10px;font-size:12px;font-weight:600;color:var(--mut);cursor:pointer;min-height:48px;display:flex;flex-direction:column;align-items:center;gap:2px}
+nav.tabs button[aria-current="page"]{background:var(--tealbg);color:var(--teal)}
+nav.tabs svg{width:20px;height:20px}
+.scale{display:flex;height:10px;border-radius:6px;overflow:hidden;position:relative}
+.scale i{display:block;height:100%}
+.mark{position:absolute;top:-4px;width:4px;height:18px;background:#fff;border-radius:2px;box-shadow:0 0 0 2px #0008}
+details{border-top:1px solid var(--line);padding:10px 0}details:first-of-type{border-top:0}
+summary{cursor:pointer;font-weight:600;display:flex;justify-content:space-between;gap:10px;min-height:32px;align-items:center}
+.opt{border:1px solid var(--line);border-radius:12px;padding:12px;display:flex;flex-direction:column;gap:6px}
+.opt.rec{border:2px solid var(--teal)}
+.opt.na{opacity:.7}
+ul.t{margin:6px 0 0;padding-left:18px}ul.t li{margin:2px 0}
+.msg{max-width:92%;padding:10px 12px;border-radius:12px;display:flex;flex-direction:column;gap:6px}
+.msg.u{align-self:flex-end;background:var(--forest2);color:#fff}
+.msg.b{align-self:flex-start;background:var(--bg);border:1px solid var(--line)}
+.tag{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.06em}
+.tag.data{color:var(--teal)}.tag.gen{color:var(--mut)}
+svg text{font:11px var(--fb)}.ax{fill:var(--mut)}.gl{stroke:var(--line)}
+.ln{fill:none;stroke:var(--teal);stroke-width:2.2}.fc{fill:var(--tealbg);opacity:.55}.nowl{stroke:var(--ink);stroke-dasharray:3 3}.who{stroke:var(--avd);stroke-dasharray:5 4}
+table{border-collapse:collapse;width:100%;font-size:13px}th,td{border-bottom:1px solid var(--line);padding:8px 6px;text-align:left;vertical-align:top}
+.scroll{overflow-x:auto}
+a{color:var(--teal)}
+.spin{width:18px;height:18px;border:3px solid #ffffff55;border-top-color:#fff;border-radius:50%;animation:sp .9s linear infinite}
+@keyframes sp{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.prog{height:8px;background:var(--line);border-radius:6px;overflow:hidden}.prog i{display:block;height:100%;background:var(--teal)}
+.sr{position:absolute;left:-9999px}
+</style>
+
+<div class="wrap">
+<header class="top"><div class="brand"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 9h11a3 3 0 1 0-3-3M3 14h15a3 3 0 1 1-3 3M3 19h7"/></svg>AirWise</div><div id="badge"></div></header>
+<div id="live" class="sr" aria-live="polite"></div>
+<main id="main" tabindex="-1" class="stack"></main>
+</div>
+<nav class="tabs" aria-label="Main sections"><div id="nav"></div></nav>
+
+<script>
+"use strict";
+/* ---------- helpers (all DOM built with textContent: no innerHTML anywhere) ---------- */
+const h=(tag,a,...kids)=>{const e=document.createElement(tag);for(const k in(a||{})){const v=a[k];if(v==null||v===false)continue;if(k==='class')e.className=v;else if(k==='text')e.textContent=v;else if(k.startsWith('on'))e.addEventListener(k.slice(2),v);else if(v===true)e.setAttribute(k,'');else e.setAttribute(k,v)}for(const c of kids.flat()){if(c==null||c===false)continue;e.append(c.nodeType?c:document.createTextNode(String(c)))}return e};
+const svgN=(tag,a,...kids)=>{const e=document.createElementNS('http://www.w3.org/2000/svg',tag);for(const k in(a||{}))if(a[k]!=null)e.setAttribute(k,a[k]);for(const c of kids.flat())if(c!=null)e.append(c.nodeType?c:document.createTextNode(String(c)));return e};
+const fx=(v,d=0)=>(v==null||isNaN(v))?'—':Number(v).toFixed(d);
+const ul=a=>h('ul',{class:'t'},a.map(x=>h('li',{text:x})));
+const parseT=s=>Date.parse(s+':00Z');
+const isoL=ms=>new Date(ms).toISOString().slice(0,16);
+const store={get(){try{return JSON.parse(localStorage.getItem('airwise.v1')||'{}')}catch(e){return{}}},set(o){try{localStorage.setItem('airwise.v1',JSON.stringify(o))}catch(e){}},clear(){try{localStorage.removeItem('airwise.v1');Object.keys(localStorage).filter(k=>k.startsWith('airwise.')).forEach(k=>localStorage.removeItem(k))}catch(e){}}};
+
+/* ---------- constants ---------- */
+const INDIA='Delhi|28.6139|77.2090;Mumbai|19.0760|72.8777;Kolkata|22.5726|88.3639;Chennai|13.0827|80.2707;Bengaluru|12.9716|77.5946;Hyderabad|17.3850|78.4867;Ahmedabad|23.0225|72.5714;Pune|18.5204|73.8567;Jaipur|26.9124|75.7873;Lucknow|26.8467|80.9462;Kanpur|26.4499|80.3319;Nagpur|21.1458|79.0882;Indore|22.7196|75.8577;Bhopal|23.2599|77.4126;Patna|25.5941|85.1376;Vadodara|22.3072|73.1812;Surat|21.1702|72.8311;Visakhapatnam|17.6868|83.2185;Ludhiana|30.9010|75.8573;Agra|27.1767|78.0081;Varanasi|25.3176|82.9739;Prayagraj|25.4358|81.8463;Ghaziabad|28.6692|77.4538;Noida|28.5355|77.3910;Gurugram|28.4595|77.0266;Faridabad|28.4089|77.3178;Meerut|28.9845|77.7064;Chandigarh|30.7333|76.7794;Amritsar|31.6340|74.8723;Jalandhar|31.3260|75.5762;Dehradun|30.3165|78.0322;Haridwar|29.9457|78.1642;Rishikesh|30.0869|78.2676;Srinagar|34.0837|74.7973;Jammu|32.7266|74.8570;Leh|34.1526|77.5771;Shimla|31.1048|77.1734;Ranchi|23.3441|85.3096;Jamshedpur|22.8046|86.2029;Dhanbad|23.7957|86.4304;Raipur|21.2514|81.6296;Bhubaneswar|20.2961|85.8245;Cuttack|20.4625|85.8828;Guwahati|26.1445|91.7362;Imphal|24.8170|93.9368;Shillong|25.5788|91.8933;Aizawl|23.7271|92.7176;Kohima|25.6751|94.1086;Itanagar|27.0844|93.6053;Agartala|23.8315|91.2868;Gangtok|27.3389|88.6065;Siliguri|26.7271|88.3953;Asansol|23.6739|86.9524;Durgapur|23.5204|87.3119;Thiruvananthapuram|8.5241|76.9366;Kochi|9.9312|76.2673;Kozhikode|11.2588|75.7804;Coimbatore|11.0168|76.9558;Madurai|9.9252|78.1198;Tiruchirappalli|10.7905|78.7047;Salem|11.6643|78.1460;Vellore|12.9165|79.1325;Puducherry|11.9416|79.8083;Mysuru|12.2958|76.6394;Mangaluru|12.9141|74.8560;Hubballi|15.3647|75.1240;Belagavi|15.8497|74.4977;Vijayawada|16.5062|80.6480;Guntur|16.3067|80.4365;Nellore|14.4426|79.9865;Tirupati|13.6288|79.4192;Warangal|17.9689|79.5941;Panaji|15.4909|73.8278;Thane|19.2183|72.9781;Nashik|19.9975|73.7898;Aurangabad|19.8762|75.3433;Solapur|17.6599|75.9064;Rajkot|22.3039|70.8022;Jodhpur|26.2389|73.0243;Udaipur|24.5854|73.7125;Kota|25.2138|75.8648;Ajmer|26.4499|74.6399;Bikaner|28.0229|73.3119;Gwalior|26.2183|78.1828;Jabalpur|23.1815|79.9864;Ujjain|23.1765|75.7885;Gorakhpur|26.7606|83.3732;Bareilly|28.3670|79.4304;Moradabad|28.8386|78.7733;Aligarh|27.8974|78.0880;Jhansi|25.4484|78.5685;Saharanpur|29.9680|77.5510;Port Blair|11.6234|92.7265'.split(';').map(x=>{const q=x.split('|');return{name:q[0],lat:+q[1],lon:+q[2]}}).sort((a,b)=>a.name.localeCompare(b.name));
+const PRESETS=[{name:'Delhi, India',lat:28.6139,lon:77.209},{name:'Mumbai, India',lat:19.076,lon:72.8777},{name:'Kolkata, India',lat:22.5726,lon:88.3639},{name:'Chennai, India',lat:13.0827,lon:80.2707},{name:'Bengaluru, India',lat:12.9716,lon:77.5946}];
+const CATS=[
+{max:50,n:'Good',g:'Air quality is considered satisfactory. Normal outdoor activity is fine for most people.'},
+{max:100,n:'Moderate',g:'Acceptable for most people. A few unusually sensitive people may want to reduce prolonged or heavy outdoor exertion.'},
+{max:150,n:'Unhealthy for Sensitive Groups',g:'People in sensitive groups (for example people with lung or heart conditions, older adults, children) should reduce prolonged or heavy exertion outdoors.'},
+{max:200,n:'Unhealthy',g:'Everyone may begin to feel effects; sensitive groups may feel more serious effects. Reduce prolonged or heavy exertion outdoors.'},
+{max:300,n:'Very Unhealthy',g:'Health alert level. Everyone should avoid prolonged or heavy exertion outdoors; sensitive groups should stay indoors where possible.'},
+{max:1e9,n:'Hazardous',g:'Emergency-level conditions. Everyone should avoid outdoor exertion and follow local official advice.'}];
+const catI=a=>a==null?null:CATS.findIndex(c=>a<=c.max);
+const POL=[
+{k:'pm2_5',sub:'us_aqi_pm2_5',n:'PM2.5',u:'µg/m³',who:15,wn:'24-hour guideline 15 µg/m³',what:'Fine particles smaller than 2.5 micrometres, from combustion (vehicles, burning, industry), secondary formation and dust.',why:'They are small enough to reach deep into the lungs; PM2.5 is the pollutant most strongly linked to health effects in WHO guidance.',can:'Reduce time outdoors at the peak, choose lower-traffic routes, keep windows closed in peaks and use a well-maintained filter indoors.',not:'It does not say where the particles came from, how they are distributed along your street, or what the level is indoors.'},
+{k:'pm10',sub:'us_aqi_pm10',n:'PM10',u:'µg/m³',who:45,wn:'24-hour guideline 45 µg/m³',what:'Coarse and fine particles up to 10 micrometres, including road dust, construction dust and pollen fragments.',why:'Can irritate eyes, nose and throat and affect people with respiratory conditions.',can:'Avoid dusty sites, damp-wipe surfaces indoors and avoid sweeping dry dust.',not:'It cannot tell dust from combustion particles.'},
+{k:'nitrogen_dioxide',sub:'us_aqi_nitrogen_dioxide',n:'NO₂',u:'µg/m³',who:25,wn:'24-hour guideline 25 µg/m³',what:'A gas released mainly by fuel combustion, especially road traffic.',why:'Is a marker of traffic-related pollution and can irritate airways.',can:'Keep a little distance from heavy traffic when walking or cycling; avoid idling vehicles.',not:'A city-scale model value does not capture the spike beside a busy junction.'},
+{k:'ozone',sub:'us_aqi_ozone',n:'Ozone (O₃)',u:'µg/m³',who:100,wn:'8-hour guideline 100 µg/m³',what:'A gas formed in sunlight from other pollutants. It is highest on hot, sunny afternoons.',why:'Can irritate the airways during exertion.',can:'Schedule hard outdoor exercise for mornings or evenings when ozone is higher in the afternoon.',not:'It is not the same as the ozone layer, and indoor ozone levels are usually lower.'},
+{k:'sulphur_dioxide',sub:'us_aqi_sulphur_dioxide',n:'SO₂',u:'µg/m³',who:40,wn:'24-hour guideline 40 µg/m³',what:'A gas from burning sulphur-containing fuels and some industry.',why:'Can irritate the airways, particularly in people with asthma.',can:'Limit exertion near industrial sources when elevated.',not:'Cannot identify the source.'},
+{k:'carbon_monoxide',sub:'us_aqi_carbon_monoxide',n:'Carbon monoxide',u:'µg/m³',who:4000,wn:'24-hour guideline 4 mg/m³ (4000 µg/m³)',what:'A colourless gas from incomplete combustion.',why:'Outdoors it is usually diluted; indoors, faulty appliances can be dangerous.',can:'Use working CO alarms indoors and ventilate fuel-burning appliances.',not:'Outdoor values say nothing about indoor CO from appliances.'}];
+const SRC=[
+['WHO global air quality guidelines 2021','https://www.who.int/publications/i/item/9789240034228','Guideline levels for PM2.5, PM10, NO₂, O₃, SO₂ and CO.'],
+['WHO: Ambient (outdoor) air quality and health','https://www.who.int/news-room/fact-sheets/detail/ambient-(outdoor)-air-quality-and-health','Overview of health effects and sources.'],
+['AirNow: AQI basics','https://www.airnow.gov/aqi/aqi-basics/','US EPA AQI categories and meanings (the scale used here).'],
+['AirNow: Air quality and health','https://www.airnow.gov/air-quality-and-health/','Guidance for sensitive groups, children and activity.'],
+['US EPA: Indoor air quality','https://www.epa.gov/indoor-air-quality-iaq','Indoor sources and ventilation.'],
+['US EPA: Guide to air cleaners in the home','https://www.epa.gov/indoor-air-quality-iaq/guide-air-cleaners-home','Portable air cleaners and filters.'],
+['Open-Meteo Air Quality API','https://open-meteo.com/en/docs/air-quality-api','Data provider documentation and units.'],
+['India CPCB','https://cpcb.nic.in/','India has its own national AQI. AirWise uses the US AQI and does not convert between systems.']];
+
+/* ---------- state ---------- */
+const saved=store.get();
+const S={tab:'today',loc:saved.loc||PRESETS[0],profile:Object.assign({role:'general',car:true,bike:false,transit:true,filter:false,mobility:false,budget:false,commute:8,evening:18},saved.profile||{}),
+inOnly:true,cityF:'',data:null,status:'loading',err:'',sc:'school',whatIf:'',later:true,cmp:['',''],metric:'pm2_5',range:'all',pA:'prev',pB:'last',inspect:null,done:saved.done||{},savedDec:saved.dec||[],chat:[],locOpen:false,locMsg:'',indoorIn:''};
+const persist=()=>store.set({loc:S.loc,profile:S.profile,done:S.done,dec:S.savedDec});
+const todayKey=()=>new Date().toISOString().slice(0,10);
+
+/* ---------- data layer ---------- */
+const API='https://air-quality-api.open-meteo.com/v1/air-quality',GEO='https://geocoding-api.open-meteo.com/v1/search';
+const CUR=['us_aqi','pm10','pm2_5','carbon_monoxide','nitrogen_dioxide','sulphur_dioxide','ozone','us_aqi_pm2_5','us_aqi_pm10','us_aqi_nitrogen_dioxide','us_aqi_ozone','us_aqi_sulphur_dioxide','us_aqi_carbon_monoxide'];
+async function getJSON(u){const c=new AbortController(),t=setTimeout(()=>c.abort(),9000);try{const r=await fetch(u,{signal:c.signal});if(!r.ok)throw new Error('HTTP '+r.status);return await r.json()}finally{clearTimeout(t)}}
+const ck=l=>'airwise.c.'+l.lat.toFixed(2)+','+l.lon.toFixed(2);
+const readCache=k=>{try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}};
+function norm(j){if(!j||!j.current||!j.hourly||!Array.isArray(j.hourly.time))throw new Error('Unexpected response format');return{kind:'live',fetched:Date.now(),off:j.utc_offset_seconds||0,tz:j.timezone||'local',cur:j.current,h:{t:j.hourly.time,pm2_5:j.hourly.pm2_5||[],pm10:j.hourly.pm10||[],us_aqi:j.hourly.us_aqi||[]}}}
+function piece(c,B){for(const[l,u,a,b]of B)if(c<=u)return Math.round((b-a)/(u-l)*(Math.max(c,l)-l)+a);return 500}
+const B25=[[0,12,0,50],[12.1,35.4,51,100],[35.5,55.4,101,150],[55.5,150.4,151,200],[150.5,250.4,201,300],[250.5,500.4,301,500]];
+const B10=[[0,54,0,50],[55,154,51,100],[155,254,101,150],[255,354,151,200],[355,424,201,300],[425,604,301,500]];
+function demo(){const off=-new Date().getTimezoneOffset()*60,nowL=Date.now()+off*1000,start=nowL-(nowL%86400000)-2*86400000,adj=[0,14,-6,8],t=[],p=[],q=[],a=[];
+for(let i=0;i<96;i++){const ms=start+i*3600000,hr=i%24;const v=Math.max(6,30+adj[Math.floor(i/24)]+28*Math.exp(-((hr-8.5)**2)/8)+45*Math.exp(-((hr-20)**2)/10)-12*Math.exp(-((hr-14)**2)/12));t.push(isoL(ms));p.push(+v.toFixed(1));q.push(+(v*1.6).toFixed(1));a.push(Math.max(piece(v,B25),piece(v*1.6,B10)))}
+const i=t.map(parseT).reduce((r,x,k)=>x<=nowL?k:r,0);
+return{kind:'demo',fetched:Date.now(),off,tz:'your device time zone',cur:{time:t[i],us_aqi:a[i],pm2_5:p[i],pm10:q[i],nitrogen_dioxide:38,ozone:55,us_aqi_pm2_5:piece(p[i],B25),us_aqi_pm10:piece(q[i],B10)},h:{t,pm2_5:p,pm10:q,us_aqi:a}}}
+async function load(force){S.status='loading';S.err='';render();const key=ck(S.loc);
+if(!force){const c=readCache(key);if(c&&c.kind==='live'&&Date.now()-c.fetched<20*60e3){S.data=c;S.status='cached';render();return}}
+try{const u=API+'?latitude='+S.loc.lat+'&longitude='+S.loc.lon+'&current='+CUR.join(',')+'&hourly=pm2_5,pm10,us_aqi&past_days=2&forecast_days=2&timezone=auto';S.data=norm(await getJSON(u));try{localStorage.setItem(key,JSON.stringify(S.data))}catch(e){}S.status='live'}
+catch(e){const c=readCache(key);if(c&&c.kind==='live'&&Date.now()-c.fetched<6*3600e3){S.data=c;S.status='cached';S.err='Could not refresh ('+e.message+'). Showing the last successful download.'}else{S.data=demo();S.status='demo';S.err='Live data could not be loaded ('+(e.name==='AbortError'?'timed out':e.message)+'). This viewer may block requests to open-meteo.com, or you may be offline.'}}
+render()}
+const T=()=>S.data.h.t.map(parseT);
+const nowL=()=>Date.now()+S.data.off*1000;
+const nowIdx=()=>{const t=T(),n=nowL();let r=0;t.forEach((x,i)=>{if(x<=n)r=i});return r};
+const cur=()=>S.data?S.data.cur:{};
+const hv=(f,i)=>{const v=S.data.h[f]&&S.data.h[f][i];return v==null?null:v};
+const stats=a=>{const v=a.filter(x=>x!=null);return v.length?{mean:v.reduce((s,x)=>s+x,0)/v.length,min:Math.min(...v),max:Math.max(...v),n:v.length}:null};
+function bestWindow(){if(!S.data)return null;const i=nowIdx(),t=S.data.h.t;let best=null;for(let k=i+1;k<=Math.min(i+12,t.length-1);k++){const a=hv('us_aqi',k);if(a==null)continue;if(!best||a<best.aqi)best={i:k,t:t[k],aqi:a,pm:hv('pm2_5',k)}}return best}
+function atHour(H){if(!S.data)return null;const i=nowIdx(),t=S.data.h.t;for(let k=i;k<Math.min(i+25,t.length);k++){if(+t[k].slice(11,13)===H){const a=hv('us_aqi',k);return a==null?null:{i:k,t:t[k],aqi:a,pm:hv('pm2_5',k)}}}return null}
+function mainPol(){const c=cur();let best=null;POL.forEach(p=>{const v=c[p.sub];if(v!=null&&(!best||v>best.v))best={p,v}});return best}
+const kindLabel=()=>S.status==='demo'?'DEMONSTRATION DATA':S.status==='cached'?'LIVE (cached)':'LIVE';
+const isSens=()=>['older','precaution'].includes(S.profile.role);
+
+/* ---------- decision engine ---------- */
+const SC={
+school:{l:'Going to school',kids:true,opts:[
+{id:'walk',n:'Walk',exp:2,pref:1,req:'walk',pro:'No vehicle cost and no emissions; builds activity into the day.',con:'Breathing outdoors for the whole trip, possibly beside busy roads.',nx:'If you walk, pick the quieter street and keep away from idling vehicles at the school gate.'},
+{id:'bus',n:'Bus or public transit',exp:1,pref:2,req:'transit',pro:'Less time outdoors: mostly waiting and walking to the stop.',con:'Stops can be next to traffic; schedules are fixed.',nx:'Wait for the bus away from the kerb of the busiest road if you can.'},
+{id:'car',n:'Carpool or drive',exp:1,pref:3,req:'car',pro:'Least time outside; you control windows and recirculation.',con:'Adds traffic and idling at the school gate and costs fuel; not available to everyone.',nx:'Set the vehicle to recirculate, do not idle at the gate and share the ride if possible.'},
+{id:'later',n:'Walk later in a cleaner hour',exp:2,pref:4,later:true,pro:'May lower exposure if the forecast shows a cleaner window.',con:'School start times may not allow waiting; the forecast is modeled.',nx:'Ask the school whether a later arrival or outdoor-activity change is possible.'}]},
+commute:{l:'Commuting to work',opts:[
+{id:'cycle',n:'Cycle',exp:3,pref:2,req:'bike',pro:'Active and low-emission.',con:'Faster breathing on the road means higher inhaled amounts; traffic proximity matters.',nx:'Choose low-traffic streets or paths over the shortest route.'},
+{id:'walk',n:'Walk',exp:2,pref:1,req:'walk',pro:'No cost; steady, lower breathing rate than cycling.',con:'Fully outdoors for the whole trip.',nx:'Choose a quieter parallel street.'},
+{id:'transit',n:'Public transit',exp:1,pref:3,req:'transit',pro:'Less time outdoors; lower per-person emissions than solo driving.',con:'Crowding, waiting at stops, fixed timetable.',nx:'Wait at the stop furthest from idling traffic.'},
+{id:'car',n:'Drive or carpool',exp:1,pref:4,req:'car',pro:'Enclosed cabin with controllable air intake.',con:'Adds emissions; carpool shares them; cost and parking.',nx:'Use recirculation in heavy traffic and share the ride if you can.'},
+{id:'shift',n:'Shift travel to a cleaner hour',exp:1,pref:5,later:true,pro:'Moves travel to a cleaner part of the forecast.',con:'Only possible with flexible hours.',nx:'Ask whether a later or earlier start is possible.'},
+{id:'remote',n:'Work remotely today',exp:0,pref:6,pro:'No commute exposure.',con:'Not possible for many jobs.',nx:'Agree it with your employer if the day is poor.'}]},
+exercise:{l:'Exercising outdoors',opts:[
+{id:'run',n:'Run or cycle outdoors now',exp:3,pref:1,pro:'Your usual routine.',con:'Hard exercise multiplies how much air you breathe, so exposure rises with intensity.',nx:'If you go, choose a park route away from traffic and cut the intensity.'},
+{id:'walk',n:'Brisk walk outdoors',exp:2,pref:2,pro:'Gentler breathing rate; keeps the habit.',con:'Still outdoors.',nx:'Take a green, low-traffic route and keep it shorter.'},
+{id:'indoor',n:'Indoor workout',exp:0,pref:3,pro:'Avoids outdoor air during poor periods.',con:'Needs space or a gym; indoor air is not automatically clean.',nx:'Do a home or gym session; keep ventilation sensible.'},
+{id:'later',n:'Run or cycle in a cleaner hour',exp:3,pref:4,later:true,pro:'Uses the forecast to pick a better window.',con:'Depends on your schedule; the forecast is modeled.',nx:'Reschedule to the cleaner hour and recheck the reading before you go.'}]},
+park:{l:'Taking children to a park',kids:true,opts:[
+{id:'now',n:'Go to the park now',exp:2,pref:1,pro:'Outdoor play is valuable for children.',con:'Active play means faster breathing outdoors.',nx:'Choose a park away from main roads.'},
+{id:'short',n:'Short, gentle visit now',exp:1,pref:2,pro:'Keeps the routine with less time outdoors.',con:'Less play time.',nx:'Keep it to a short, lower-intensity visit.'},
+{id:'later',n:'Go in a cleaner hour',exp:2,pref:3,later:true,pro:'Uses the forecast to find a better window.',con:'Schedule limits; forecast is modeled.',nx:'Plan the visit for the cleaner hour and recheck first.'},
+{id:'indoor',n:'Indoor play today',exp:0,pref:4,pro:'Avoids outdoor air entirely.',con:'Needs a suitable indoor space.',nx:'Choose an indoor space and try the park on a cleaner day.'}]},
+vent:{l:'Ventilating my home',opts:[
+{id:'open',n:'Open windows now',exp:2,pref:1,pro:'Quickly dilutes indoor cooking fumes, moisture and CO₂.',con:'Lets outdoor particles in when the outdoor reading is high.',nx:'Open windows on the side away from the road.'},
+{id:'later',n:'Air out briefly in the cleanest hour',exp:1,pref:2,later:true,pro:'Keeps fresh-air exchange while avoiding the worst hours.',con:'Needs you to be home at that time.',nx:'Open windows for a short burst at the cleaner hour.'},
+{id:'filter',n:'Keep closed and run an air cleaner',exp:0,pref:3,req:'filter',pro:'Reduces particles indoors without importing outdoor air.',con:'Needs a suitable, maintained air cleaner; does not remove CO₂.',nx:'Run it on a suitable setting in the room you use most.'},
+{id:'spot',n:'Keep closed; use kitchen exhaust only for cooking',exp:1,pref:4,pro:'Targets the main indoor source without full exchange.',con:'Other indoor air is not refreshed.',nx:'Use the cooker hood or a window next to the stove while cooking.'}]},
+event:{l:'Planning an outdoor event',opts:[
+{id:'asis',n:'Outdoors as planned',exp:3,pref:1,pro:'Plan unchanged.',con:'Activity levels and duration increase exposure.',nx:'Check the reading again on the day.'},
+{id:'adapt',n:'Outdoors, shorter and calmer',exp:2,pref:2,pro:'Keeps the event but cuts duration and intensity.',con:'Changes the format.',nx:'Shorten active parts and add indoor rest areas.'},
+{id:'later',n:'Move to a cleaner hour',exp:3,pref:3,later:true,pro:'Uses the forecast.',con:'Guests and venue may not be flexible.',nx:'Check if the venue allows a later slot.'},
+{id:'indoor',n:'Move indoors',exp:0,pref:4,pro:'Avoids outdoor air.',con:'Capacity and cost.',nx:'Identify an indoor backup venue now.'}]},
+transport:{l:'Choosing transport',opts:[
+{id:'walk',n:'Walking',exp:2,pref:1,req:'walk',pro:'Free, active, no emissions.',con:'Time-consuming; fully outdoors.',nx:'Use quiet streets.'},
+{id:'cycle',n:'Cycling',exp:3,pref:2,req:'bike',pro:'Fast and active.',con:'Higher breathing rate on the road.',nx:'Take low-traffic routes.'},
+{id:'transit',n:'Public transport',exp:1,pref:3,req:'transit',pro:'Lower exposure time outdoors and lower per-person emissions.',con:'Timetable and crowding.',nx:'Choose the less busy stop.'},
+{id:'carpool',n:'Carpooling',exp:1,pref:4,req:'car',pro:'Shares vehicle emissions between riders.',con:'Needs coordination.',nx:'Arrange a shared ride.'},
+{id:'drive',n:'Driving alone',exp:1,pref:5,req:'car',pro:'Flexible and enclosed.',con:'Highest emissions per person.',nx:'Avoid idling.'}]}};
+const stat=(e,x)=>{const s=e*x;return s<=3?'ok':s<=6?'caution':'avoid'};
+const STL={ok:'Reasonable',caution:'Caution',avoid:'Better avoided'};
+const EXPL=['Lowest','Low','Moderate','Highest'];
+function reqOk(r){const p=S.profile;if(!r)return true;if(r==='walk')return!p.mobility;if(r==='bike')return p.bike&&!p.mobility;if(r==='car')return p.car;if(r==='transit')return p.transit;if(r==='filter')return p.filter;return true}
+const lvlNow=()=>S.whatIf!==''?+S.whatIf:catI(cur().us_aqi);
+function ctxEff(sc,lvl){if(lvl==null)return null;const add=(isSens()||SC[sc].kids)?1:0;return Math.min(5,lvl+add)}
+function evalOpts(scK,lvlOverride){const sc=SC[scK],bw=bestWindow(),base=lvlOverride!==undefined?lvlOverride:lvlNow();
+return sc.opts.map(o=>{let lvl=base,why='',av=true;if(o.later){if(!bw){av=false;why='No forecast available.'}else lvl=catI(bw.aqi)}
+if(!reqOk(o.req)){av=false;why='Not available with your settings.'}
+if(o.later&&!S.later){av=false;why='Excluded: timing is not flexible.'}
+const eff=ctxEff(scK,lvl);return{o,av,why,lvl,eff,st:eff==null?null:stat(eff,o.exp),bw:o.later?bw:null}}).sort((a,b)=>(b.av-a.av)||((['ok','caution','avoid'].indexOf(a.st)-['ok','caution','avoid'].indexOf(b.st)))||(a.o.pref-b.o.pref))}
+function confidence(){let p=0;const r=[];if(S.status!=='demo'){p+=2;r.push('Based on downloaded model data for the selected location.')}else r.push('Sample numbers only, so this is a demonstration, not advice.');if(bestWindow()){p+=1;r.push('Hourly forecast is available.')}else r.push('No hourly forecast.');if(S.profile.role!=='general'){p+=1;r.push('Profile is set.')}else r.push('No profile set (optional).');if(S.whatIf!=='')r.push('A what-if level replaces the real reading.');return{lvl:S.status==='demo'||S.whatIf!==''?'Low':p>=4?'High':p>=3?'Medium':'Low',r}}
+const bestOf=k=>evalOpts(k).find(x=>x.av);
+
+/* ---------- UI pieces ---------- */
+const catChip=a=>{const i=catI(a);return i==null?h('span',{class:'chip c-na',text:'Unavailable'}):h('span',{class:'cat k'+i,text:CATS[i].n})};
+const stChip=s=>s?h('span',{class:'chip c-'+s,text:(s==='ok'?'✔ ':s==='caution'?'▲ ':'✖ ')+STL[s]}):h('span',{class:'chip c-na',text:'No data'});
+function kindBadge(){const m={live:['c-ok','● LIVE'],cached:['c-info','◐ LIVE (CACHED)'],demo:['c-caution','◆ DEMONSTRATION DATA'],loading:['c-na','Loading…']}[S.status];return h('span',{class:'chip '+m[0],text:m[1]})}
+function ageText(){const c=cur();if(!c.time)return'Observation time unavailable';const t=parseT(c.time)-S.data.off*1000,m=Math.round((Date.now()-t)/60000);const a=S.status==='demo'?'sample timestamp':m<60?m+' min ago':Math.round(m/60)+' h ago';return c.time.replace('T',' ')+' ('+S.data.tz+'), '+a}
+function scaleBar(a){const seg=[[50,'#1f7a45'],[50,'#e0b400'],[50,'#f08a00'],[50,'#c9302c'],[100,'#7b2d8b'],[50,'#7a1330']];const tot=350;const bar=h('div',{class:'scale',role:'img','aria-label':'US AQI scale from 0 to 300 and above. Current value '+(a==null?'unavailable':a)+'.'},seg.map(s=>h('i',{style:'width:'+(s[0]/tot*100)+'%;background:'+s[1]})));if(a!=null)bar.append(h('span',{class:'mark',style:'left:calc('+Math.min(a,349)/tot*100+'% - 2px)'}));return bar}
+function recLine(){const a=cur().us_aqi,i=catI(a);if(i==null)return'The overall AQI is unavailable, so there is no recommendation. Check the pollutant values below or your local authority.';const sens=isSens();let t=CATS[i].g;if(sens&&i<=1)t+=' Because you chose extra precautions, consider easing prolonged exertion on days like this.';return t}
+
+/* ---------- views ---------- */
+function locPanel(){const f=h('form',{class:'stack',onsubmit:async e=>{e.preventDefault();const q=$s.value.trim();if(q.length<2||q.length>80){S.locMsg='Enter 2 to 80 characters.';return render()}
+S.locMsg='Searching…';render();try{const j=await getJSON(GEO+'?count=10&language=en'+'&countryCode=IN'+'&name='+encodeURIComponent(q));S.results=(j.results||[]).map(r=>({name:[r.name,r.admin1,r.country].filter(Boolean).join(', '),lat:r.latitude,lon:r.longitude}));S.locMsg=S.results.length?'Choose a result:':'No matches. Try another spelling or enter coordinates.'}catch(er){S.results=[];S.locMsg='Search unavailable ('+er.message+'). Pick a preset or enter coordinates.'}render()}});
+const $s=h('input',{type:'text',id:'q',maxlength:'80',autocomplete:'off',placeholder:'City name'});
+const la=h('input',{type:'number',id:'lat',step:'any',placeholder:'e.g. 28.61'}),lo=h('input',{type:'number',id:'lon',step:'any',placeholder:'e.g. 77.21'});
+f.append(h('div',{},h('label',{for:'q',text:'Search for an Indian city or town'}),$s),h('button',{class:'btn',type:'submit',text:'Search'}));
+const pick=l=>{S.loc=l;S.locOpen=false;S.locMsg='';S.results=null;persist();load(false)};
+const cityBox=h('div',{class:'row',style:'max-height:190px;overflow:auto;margin-top:8px'});
+const fillCities=()=>{const q=S.cityF.trim().toLowerCase();const m=INDIA.filter(c=>!q||c.name.toLowerCase().includes(q)).slice(0,90);cityBox.replaceChildren(...m.map(c=>h('button',{class:'pill',type:'button',onclick:()=>pick({name:c.name+', India',lat:c.lat,lon:c.lon}),text:c.name})));if(!m.length)cityBox.append(h('p',{class:'sm mut',text:'Not in the built-in list. Use the search above  to find any other town.'}))};fillCities();
+return h('section',{class:'card stack','aria-label':'Choose location'},h('h2',{text:'Choose a location'}),f,h('p',{class:'xs mut',text:'Search is limited to India.'}),h('div',{},h('label',{for:'cf',text:'Browse '+INDIA.length+' major Indian cities'}),h('input',{type:'text',id:'cf',maxlength:'40',value:S.cityF,placeholder:'Filter, e.g. Pune',oninput:e=>{S.cityF=e.target.value;fillCities()}}),cityBox),S.locMsg&&h('p',{class:'sm',role:'status',text:S.locMsg}),(S.results||[]).map(r=>h('button',{class:'pill',onclick:()=>pick(r),text:r.name+' ('+fx(r.lat,2)+', '+fx(r.lon,2)+')'})),
+h('div',{},h('p',{class:'sm mut',text:'Quick picks'}),h('div',{class:'row'},PRESETS.map(p=>h('button',{class:'pill',onclick:()=>pick(p),text:p.name})))),
+h('form',{class:'grid2',onsubmit:e=>{e.preventDefault();const a=parseFloat(la.value),b=parseFloat(lo.value);if(!(a>=-90&&a<=90&&b>=-180&&b<=180)){S.locMsg='Latitude must be -90 to 90 and longitude -180 to 180.';return render()}pick({name:'Custom ('+a.toFixed(2)+', '+b.toFixed(2)+')',lat:a,lon:b})}},h('div',{},h('label',{for:'lat',text:'Latitude'}),la),h('div',{},h('label',{for:'lon',text:'Longitude'}),lo),h('button',{class:'btn alt',type:'submit',text:'Use coordinates'})),
+h('div',{},h('button',{class:'btn alt',onclick:()=>{if(!navigator.geolocation){S.locMsg='Geolocation is not available in this viewer. Search or enter coordinates instead.';return render()}navigator.geolocation.getCurrentPosition(p=>pick({name:'My location (approximate)',lat:+p.coords.latitude.toFixed(2),lon:+p.coords.longitude.toFixed(2)}),er=>{S.locMsg='Location was not shared or is blocked here ('+er.message+'). Search or enter coordinates instead.';render()},{timeout:8000,maximumAge:600000})},text:'Use my location (asks permission)'}),h('p',{class:'xs mut',text:'Only when you press this button. Coordinates are rounded to 2 decimals (about 1 km) before use and are sent to Open-Meteo to fetch air data.'})),
+h('button',{class:'btn alt',onclick:()=>{S.locOpen=false;render()},text:'Close'}))}
+
+function viewToday(){const c=cur(),a=c.us_aqi,mp=mainPol(),out=[];
+if(S.status==='loading')return[h('div',{class:'hero'},h('div',{class:'row'},h('div',{class:'spin'}),h('span',{text:'Loading air-quality data for '+S.loc.name+'…'})))];
+const m=nowIdx(),b=bestWindow();
+out.push(h('section',{class:'hero','aria-label':'Current air quality'},
+h('div',{class:'row sp'},h('div',{},h('p',{class:'mut sm',text:'Selected location'}),h('h1',{text:S.loc.name})),h('button',{class:'btn alt',onclick:()=>{S.locOpen=!S.locOpen;render()},text:'Change'})),
+h('div',{class:'row'},h('div',{class:'aqi',text:fx(a)}),h('div',{class:'stack',style:'gap:6px'},catChip(a),h('span',{class:'sm mut',text:'US AQI (EPA scale)'}))),
+scaleBar(a),
+h('p',{class:'sm',text:mp?'Main pollutant: '+mp.p.n+' (sub-index '+mp.v+', the highest of the pollutants reported)':'Main pollutant: not identifiable from the available data.'}),
+h('p',{class:'sm mut',text:'Observed: '+ageText()}),
+h('p',{text:recLine()}),
+b&&a!=null&&catI(b.aqi)<catI(a)?h('p',{class:'sm',text:'Forecast: cleaner at about '+b.t.slice(11)+' (US AQI '+b.aqi+', '+CATS[catI(b.aqi)].n+').'}):null,
+h('div',{class:'row'},h('button',{class:'btn',onclick:()=>go('plan'),text:'Build my daily plan'}),h('button',{class:'btn alt',onclick:()=>go('decide'),text:'Make a decision'}))));
+if(S.locOpen)out.push(locPanel());
+if(S.status==='demo'||S.err)out.push(h('div',{class:'card stack',role:'alert',style:'border-color:var(--cau)'},h('p',{text:(S.status==='demo'?'Demonstration mode. ':'')+S.err}),S.status==='demo'&&h('p',{class:'sm',text:'The numbers below are invented sample values to show how the app works. They are not measurements for '+S.loc.name+' and must not be used for real decisions.'}),h('button',{class:'btn alt',onclick:()=>load(true),text:'Retry live data'})));
+const nx=nextItem();out.push(h('section',{class:'card stack'},h('h2',{text:'What to do next'}),nx?h('div',{},h('p',{text:nx.action}),h('p',{class:'sm mut',text:nx.reason})):h('p',{text:'Everything on today\'s checklist is done.'}),h('button',{class:'btn alt',onclick:()=>go('plan'),text:'Open daily plan'})));
+out.push(pollCard());out.push(timelineCard());return out}
+
+function pollCard(){const c=cur();return h('section',{class:'card','aria-label':'Pollutants'},h('div',{class:'row sp'},h('h2',{text:'Pollutants explained'}),h('span',{class:'xs mut',text:'Tap to expand'})),h('div',{},POL.map(p=>{const v=c[p.k],ratio=v!=null&&p.who?v/p.who:null;return h('details',{},h('summary',{},h('span',{text:p.n+': '+(v==null?'unavailable':fx(v,1)+' '+p.u)}),ratio!=null?h('span',{class:'chip '+(ratio<=1?'c-ok':ratio<=3?'c-caution':'c-avoid'),text:fx(ratio,1)+'× WHO'}):h('span',{class:'chip c-na',text:'No data'})),
+h('div',{class:'stack sm',style:'padding-top:8px'},h('p',{},h('b',{text:'What it is: '}),p.what),h('p',{},h('b',{text:'Why it matters: '}),p.why),h('p',{},h('b',{text:'Current reading: '}),v==null?'Not reported for this location/time.':fx(v,1)+' '+p.u+' is '+fx(ratio,1)+'× the WHO '+p.wn+'. This is an hourly modeled value compared with an averaged guideline, so treat it as indicative.'),h('p',{},h('b',{text:'What you can do: '}),p.can),h('p',{},h('b',{text:'What it does not tell us: '}),p.not)))})),
+h('p',{class:'xs mut',style:'margin-top:8px',text:'AQI is a score derived from the worst pollutant; PM2.5 is a concentration in µg/m³. They are different quantities. Guideline levels: WHO 2021.'}))}
+
+const MET={pm2_5:['PM2.5','µg/m³',15],pm10:['PM10','µg/m³',45],us_aqi:['US AQI','',null]};
+function timelineCard(){const t=S.data.h.t,i=nowIdx(),M=MET[S.metric],vals=S.data.h[S.metric]||[];let lo=0,hi=t.length-1;if(S.range==='last')lo=Math.max(0,i-23),hi=i;if(S.range==='next')lo=i,hi=Math.min(t.length-1,i+24);
+const sub=vals.slice(lo,hi+1);const st=stats(sub);const W=620,H=220,ml=40,mr=10,mt=10,mb=26;let mx=Math.max(st?st.max:1,M[2]||0,1);mx=Math.ceil(mx/ (mx>100?50:10))*(mx>100?50:10);
+const X=k=>ml+(k-lo)/Math.max(1,hi-lo)*(W-ml-mr),Y=v=>mt+(1-v/mx)*(H-mt-mb);const svg=svgN('svg',{viewBox:'0 0 '+W+' '+H,width:'100%',role:'img','aria-label':'Line chart of '+M[0]+' from '+t[lo]+' to '+t[hi]+'. See the text summary below.'});
+for(let g=0;g<=4;g++){const v=mx*g/4;svg.append(svgN('line',{x1:ml,x2:W-mr,y1:Y(v),y2:Y(v),class:'gl'}),svgN('text',{x:ml-6,y:Y(v)+4,'text-anchor':'end',class:'ax'},Math.round(v)))}
+if(i<hi)svg.append(svgN('rect',{x:X(Math.max(i,lo)),y:mt,width:X(hi)-X(Math.max(i,lo)),height:H-mt-mb,class:'fc'}));
+for(let k=lo;k<=hi;k++)if(t[k].slice(11)==='00:00')svg.append(svgN('text',{x:X(k),y:H-8,'text-anchor':'middle',class:'ax'},t[k].slice(5,10)));
+if(M[2]&&M[2]<=mx)svg.append(svgN('line',{x1:ml,x2:W-mr,y1:Y(M[2]),y2:Y(M[2]),class:'who'}),svgN('text',{x:W-mr,y:Y(M[2])-4,'text-anchor':'end',class:'ax'},'WHO 24-h guideline '+M[2]));
+let d='',pen=false;for(let k=lo;k<=hi;k++){const v=vals[k];if(v==null){pen=false;continue}d+=(pen?'L':'M')+X(k).toFixed(1)+' '+Y(v).toFixed(1);pen=true}
+svg.append(svgN('path',{d,class:'ln'}));if(i>=lo&&i<=hi)svg.append(svgN('line',{x1:X(i),x2:X(i),y1:mt,y2:H-mb,class:'nowl'}),svgN('text',{x:X(i)+4,y:mt+10,class:'ax'},'now'));
+const sel=S.inspect!=null&&S.inspect>=lo&&S.inspect<=hi?S.inspect:i<lo?lo:Math.min(i,hi);const sv=vals[sel];
+const out=h('output',{class:'sm',id:'insp',text:t[sel].replace('T',' ')+': '+M[0]+' '+fx(sv,M[0]==='US AQI'?0:1)+' '+M[1]+' ('+(S.status==='demo'?'sample value':sel<=i?'modeled, past/current':'forecast')+')'});
+const sl=h('input',{type:'range',id:'sl',min:lo,max:hi,value:sel,'aria-label':'Inspect an hour on the chart',style:'width:100%',oninput:e=>{S.inspect=+e.target.value;const s=S.inspect,v=vals[s];out.textContent=t[s].replace('T',' ')+': '+M[0]+' '+fx(v,M[0]==='US AQI'?0:1)+' '+M[1]+' ('+(S.status==='demo'?'sample value':s<=i?'modeled, past/current':'forecast')+')'}});
+const seg=(arr,val,fn)=>h('div',{class:'row',role:'group'},arr.map(([k,l])=>h('button',{class:'pill','aria-pressed':String(val===k),onclick:()=>{fn(k);render()},text:l})));
+const rng=k=>{const m={prev:[i-47,i-24],last:[i-23,i],next:[i+1,i+24]}[k];return m};
+const per=k=>{const[a,b]=rng(k);if(a<0||b>=t.length)return null;return stats(vals.slice(a,b+1))};
+const pl={prev:'Previous 24 h',last:'Last 24 h',next:'Next 24 h (forecast)'};const A=per(S.pA),Bs=per(S.pB);
+const ch6=(()=>{const p=vals[i],q=vals[i-6];if(p==null||q==null||q===0||S.metric==='us_aqi'&&false)return null;const pct=(p-q)/q*100;return{p,q,pct}})();
+return h('section',{class:'card stack','aria-label':'Pollution timeline'},h('div',{class:'row sp'},h('h2',{text:'Pollution timeline'}),h('span',{class:'chip c-info',text:S.status==='demo'?'SAMPLE DATA':'Past: modeled · Right of "now": FORECAST'})),
+seg([['pm2_5','PM2.5'],['pm10','PM10'],['us_aqi','US AQI']],S.metric,k=>S.metric=k),seg([['all','All 4 days'],['last','Last 24 h'],['next','Next 24 h']],S.range,k=>S.range=k),
+h('div',{class:'scroll'},svg),sl,out,
+h('p',{class:'sm',text:st?'Over this view, '+M[0]+' ranged from '+fx(st.min,0)+' to '+fx(st.max,0)+' '+M[1]+' (average '+fx(st.mean,0)+').':M[0]+' is unavailable for this range.'}),
+ch6&&Math.abs(ch6.pct)>=20&&Math.abs(ch6.p-ch6.q)>=(S.metric==='us_aqi'?10:5)?h('p',{class:'sm'},h('b',{text:(ch6.pct>0?'Rising: ':'Falling: ')}),M[0]+' changed from '+fx(ch6.q,0)+' to '+fx(ch6.p,0)+' over 6 hours ('+fx(ch6.pct,0)+'%). The data do not tell us the cause.'):h('p',{class:'sm mut',text:'No large change in the last 6 hours.'}),
+h('div',{class:'card stack',style:'background:var(--bg)'},h('h3',{text:'Compare two periods'}),h('div',{class:'grid2'},h('div',{},h('label',{for:'pa',text:'Period A'}),h('select',{id:'pa',onchange:e=>{S.pA=e.target.value;render()}},Object.entries(pl).map(([k,l])=>h('option',{value:k,selected:S.pA===k,text:l})))),h('div',{},h('label',{for:'pb',text:'Period B'}),h('select',{id:'pb',onchange:e=>{S.pB=e.target.value;render()}},Object.entries(pl).map(([k,l])=>h('option',{value:k,selected:S.pB===k,text:l}))))),
+A&&Bs?h('p',{class:'sm',text:'Average '+M[0]+': A '+fx(A.mean,0)+' vs B '+fx(Bs.mean,0)+' '+M[1]+(A.mean>0?' (B is '+fx(Math.abs(Bs.mean-A.mean)/A.mean*100,0)+'% '+(Bs.mean>A.mean?'higher':'lower')+').':'.')+' Peak: A '+fx(A.max,0)+', B '+fx(Bs.max,0)+'. Differences show what changed, not why.'}):h('p',{class:'sm',text:'One of these periods is not covered by the downloaded data.'})))}
+
+function decCard(){const k=S.sc,sc=SC[k],ev=evalOpts(k),rec=ev.find(x=>x.av),c=cur(),lvl=lvlNow(),eff=ctxEff(k,lvl),cf=confidence(),mp=mainPol();
+if(lvl==null)return h('section',{class:'card',role:'alert'},h('h2',{text:'Not enough information'}),h('p',{text:'The overall AQI is unavailable, so AirWise cannot compare options. Pick a what-if level to explore, or retry loading data.'}));
+const sensNote=(isSens()||sc.kids)?'One category more cautious is applied ('+(sc.kids?'children are a sensitive group':'you chose extra precautions')+'): reading treated as "'+CATS[eff].n+'".':'No extra caution applied.';
+const sel=[ev.filter(x=>x.av)[0],ev.filter(x=>x.av)[1]];
+const pickIds=[S.cmp[0]||(sel[0]&&sel[0].o.id),S.cmp[1]||(sel[1]&&sel[1].o.id)];
+const cp=pickIds.map(id=>ev.find(x=>x.o.id===id));
+const optCard=(x,isRec)=>h('div',{class:'opt'+(isRec?' rec':'')+(x.av?'':' na')},h('div',{class:'row sp'},h('b',{text:x.o.n}),h('div',{class:'row'},isRec&&h('span',{class:'chip c-info',text:'Recommended'}),x.av?stChip(x.st):h('span',{class:'chip c-na',text:'Unavailable'}))),
+h('p',{class:'sm'},h('b',{text:'Relative outdoor-air exposure: '}),EXPL[x.o.exp]+(x.bw?' (judged on forecast at '+x.bw.t.slice(11)+', AQI '+x.bw.aqi+')':'')),h('p',{class:'sm',text:'+ '+x.o.pro}),h('p',{class:'sm',text:'− '+x.o.con}),!x.av&&h('p',{class:'sm mut',text:x.why}));
+const miss=['No street-level, route, travel-time or weather (heat, rain) data are used.',S.status==='demo'?'Numbers are samples, not real readings.':'Data are modeled estimates for a grid cell, not a monitor at your street.',bestWindow()?null:'Hourly forecast not available.',S.profile.role==='general'?'No personal profile set; add one on the Plan tab (optional).':null,'Individual health conditions are not known; this is not medical advice.'].filter(Boolean);
+return h('section',{class:'stack','aria-label':'Decision card'},
+h('div',{class:'card stack'},h('h2',{text:'My Clean-Air Decision'}),
+h('p',{},h('b',{text:'1. Situation: '}),sc.l+' in '+S.loc.name+'. Data: '+(S.whatIf!==''?'WHAT-IF (hypothetical)':kindLabel())+'.'),
+h('p',{},h('b',{text:'2. Air information: '}),'US AQI '+fx(c.us_aqi)+' ('+(CATS[catI(c.us_aqi)]||{}).n+'), PM2.5 '+fx(c.pm2_5,1)+' µg/m³'+(mp?', main pollutant '+mp.p.n:'')+(S.whatIf!==''?'. Using hypothetical level: '+CATS[lvl].n:'')+'. '+sensNote)),
+h('div',{class:'card stack'},h('h3',{text:'3. Available alternatives'}),h('div',{class:'stack'},ev.map(x=>optCard(x,rec&&x===rec)))),
+rec?h('div',{class:'card stack'},h('h3',{text:'4. Recommended action'}),h('p',{},h('b',{text:rec.o.n}),' — '+STL[rec.st].toLowerCase()+' under the rules below.'),
+h('p',{},h('b',{text:'5. Why: '}),rec.st==='ok'?'Among your available options it has the lowest relative exposure rating (or the preferred one when several are reasonable) for a "'+CATS[rec.eff].n+'" situation.':'Every available option is rated '+STL[rec.st].toLowerCase()+'; this is the lowest-exposure one. Keep it short or reduce effort.'),
+h('p',{},h('b',{text:'6. Trade-offs: '}),rec.o.con+(rec.o.later&&rec.bw?' The window at '+rec.bw.t.slice(11)+' is a forecast and may change.':'')),
+h('p',{},h('b',{text:'7. Confidence: '+cf.lvl+'. '}),cf.r.join(' ')),
+h('div',{},h('b',{text:'8. Missing information and limits:'}),ul(miss)),
+h('p',{},h('b',{text:'9. Next step: '}),rec.o.nx),
+h('button',{class:'btn',onclick:()=>{S.savedDec.push({id:'d'+Date.now(),action:sc.l+': '+rec.o.n,reason:'You chose this on '+todayKey()+' with US AQI '+fx(c.us_aqi)+' ('+(S.status==='demo'?'sample data':'modeled data')+').'});persist();S.flash='Saved to your plan.';render()},text:'Save to my plan'}),S.flash&&h('p',{class:'sm',role:'status',text:S.flash})):h('div',{class:'card',role:'alert'},h('h2',{text:'No available option'}),h('p',{text:'Your settings exclude every option. Change the assumptions above.'})),
+h('div',{class:'card stack'},h('h3',{text:'Compare two alternatives'}),h('div',{class:'grid2'},[0,1].map(n=>h('div',{},h('label',{for:'cm'+n,text:n?'Option B':'Option A'}),h('select',{id:'cm'+n,onchange:e=>{S.cmp[n]=e.target.value;render()}},ev.map(x=>h('option',{value:x.o.id,selected:pickIds[n]===x.o.id,text:x.o.n+(x.av?'':' (unavailable)')})))))),
+h('div',{class:'grid2'},cp.map(x=>x?optCard(x,false):h('p',{text:'Choose an option.'}))),
+cp[0]&&cp[1]&&cp[0].st&&cp[1].st?h('p',{class:'sm',text:cp[0].o.id===cp[1].o.id?'Choose two different options.':cp[0].o.exp===cp[1].o.exp&&cp[0].st===cp[1].st?'Under these assumptions the two rate the same on outdoor-air exposure, so decide on time, cost, safety and convenience.':(cp[0].eff*cp[0].o.exp<cp[1].eff*cp[1].o.exp?cp[0].o.n:cp[1].o.n)+' rates lower on relative outdoor-air exposure. This is an ordinal rating, not a measured dose.'}):null),
+h('p',{class:'xs mut',text:'How ratings work: exposure tier (0 lowest to 3 highest, by how long and how hard you breathe outdoor air) multiplied by the caution level (EPA category 0 to 5, one higher for sensitive groups). Up to 3 is Reasonable, 4 to 6 Caution, above 6 Better avoided. This is a simple documented rule for comparing options, not a calculation of health risk.'}))}
+
+function viewDecide(){const p=S.profile,tg=(k,l)=>h('label',{class:'chk'},h('input',{type:'checkbox',checked:!!p[k],onchange:e=>{p[k]=e.target.checked;persist();render()}}),l);
+return[h('section',{class:'card stack'},h('h2',{text:'What are you deciding?'}),h('div',{class:'row',role:'group','aria-label':'Situation'},Object.entries(SC).map(([k,v])=>h('button',{class:'pill','aria-pressed':String(S.sc===k),onclick:()=>{S.sc=k;S.cmp=['',''];S.flash='';render()},text:v.l}))),
+h('details',{open:true},h('summary',{text:'Assumptions you can change'}),h('div',{class:'grid2'},tg('car','I can use a car or ride share'),tg('bike','I can cycle'),tg('transit','I can use public transport'),tg('filter','I have an air cleaner'),tg('mobility','I need step-free or short routes (excludes walking and cycling)'),h('label',{class:'chk'},h('input',{type:'checkbox',checked:S.later,onchange:e=>{S.later=e.target.checked;render()}}),'My timing is flexible (allow "later" options)')),
+h('div',{style:'margin-top:8px'},h('label',{for:'wi',text:'What-if: pretend the current level is…'}),h('select',{id:'wi',onchange:e=>{S.whatIf=e.target.value;render()}},h('option',{value:'',selected:S.whatIf==='',text:'Use the real current reading'}),CATS.map((c,i)=>h('option',{value:String(i),selected:S.whatIf===String(i),text:'Hypothetical: '+c.n}))),h('p',{class:'xs mut',text:'The what-if changes current conditions only; the forecast stays real.'}))),
+),decCard()]}
+const origTg=null;
+
+function planItems(){const c=cur(),a=c.us_aqi,lvl=catI(a),it=[],b=bestWindow(),i=nowIdx(),N=nowIdx();
+if(lvl==null)return[{id:'x0',sec:'Morning briefing',action:'Check local official air-quality guidance',reason:'The overall AQI is unavailable right now.',data:'No AQI reading',benefit:'Avoids deciding with missing data.',limit:'Cannot say what the air is like.'}];
+const nxt=stats(S.data.h.us_aqi.slice(i,i+13)),p=S.profile,sens=isSens();const eff=Math.min(5,lvl+(sens?1:0));
+it.push({id:'m1',sec:'Morning briefing',action:'Note today\'s range: US AQI now '+a+' ('+CATS[lvl].n+')'+(nxt?'; next 12 h '+fx(nxt.min)+' to '+fx(nxt.max):'')+'.',reason:'Knowing the range lets you pick the better hours.',data:'US AQI, '+kindLabel(),benefit:'Informed timing for outdoor activity.',limit:'Modeled and may differ from a nearby monitor.'});
+it.push({id:'o1',sec:'Outdoor activity',action:eff<=1?'Normal outdoor activity is fine; take breaks if you feel irritation.':eff<=3?'Keep outdoor time light and shorter; do harder activity in a cleaner window.':'Move activity indoors where you can; keep any outdoor time brief.',reason:CATS[lvl].g,data:'AQI '+a+(sens?', extra precautions applied':''),benefit:'Less inhaled pollution while active.',limit:'No guarantee for any individual; follow your doctor\'s advice if you have a condition.'});
+const ch=atHour(p.commute);if(ch){const l=catI(ch.aqi),e=bestOfAt('commute',l);it.push({id:'c1',sec:'School or work commute',action:'At '+p.commute+':00 the forecast is US AQI '+ch.aqi+' ('+CATS[l].n+'). Best available option: '+(e?e.o.n:'none under your settings')+'.',reason:e?e.o.pro:'Adjust your travel settings on the Decide tab.',data:'Forecast for '+ch.t.replace('T',' '),benefit:'Less time and effort breathing outdoor air at the peak.',limit:'Route, traffic and weather are not included.'})}
+else it.push({id:'c1',sec:'School or work commute',action:'Use the Decide tab to compare ways to travel.',reason:'No forecast value for '+p.commute+':00.',data:'Unavailable',benefit:'—',limit:'Missing hourly forecast.'});
+it.push({id:'i1',sec:'Indoor air',action:eff>=2?'Keep windows closed during the worst hours'+(b?', then air out briefly around '+b.t.slice(11):'')+(p.filter?'; run your air cleaner.':'; use kitchen exhaust when cooking.'):'Ventilate normally; use exhaust fans when cooking.',reason:eff>=2?'Outdoor particles enter through open windows and gaps.':'Fresh air helps dilute indoor sources such as cooking and CO₂.',data:'Outdoor AQI '+a+' (indoor air is not measured)',benefit:'Limits outdoor pollution entering and removes indoor emissions.',limit:'Indoor levels are inferred, not measured.'});
+const ex=bestOf('exercise');it.push({id:'e1',sec:'Exercise',action:ex?ex.o.n+(ex.o.later&&ex.bw?' around '+ex.bw.t.slice(11):''):'Choose an indoor option today.',reason:ex?ex.o.pro:'No available option.',data:'Rated against AQI '+a+(ex&&ex.bw?' / forecast '+ex.bw.aqi:''),benefit:'Keeps exercise while lowering relative outdoor exposure.',limit:'Ordinal rating, not a dose calculation.'});
+const ev=atHour(p.evening);it.push({id:'v1',sec:'Evening activity',action:ev?'At '+p.evening+':00 the forecast is US AQI '+ev.aqi+' ('+CATS[catI(ev.aqi)].n+'). '+(catI(ev.aqi)>=2?'Prefer indoor activities or a short walk.':'Outdoor time looks fine.'):'Recheck air quality before going out this evening.',reason:ev?'Evening peaks are common in some cities but this is only the forecast for your location.':'No forecast value.',data:ev?'Forecast '+ev.t.replace('T',' '):'Unavailable',benefit:'Planning around the forecast.',limit:'Forecasts can change.'});
+S.savedDec.forEach(d=>it.push({id:d.id,sec:'Saved decisions',action:d.action,reason:d.reason,data:'Saved from Decide tab',benefit:'Follows through on a choice you made.',limit:'Based on conditions when saved.'}));return it}
+function bestOfAt(k,l){return evalOpts(k,l).find(x=>x.av)}
+const doneK=id=>todayKey()+':'+id;
+function nextItem(){try{return planItems().find(x=>!S.done[doneK(x.id)])||null}catch(e){return null}}
+
+function viewPlan(){const items=planItems(),n=items.filter(x=>S.done[doneK(x.id)]).length,secs=[...new Set(items.map(x=>x.sec))];const p=S.profile;
+const roles=[['general','General user'],['student','Student'],['commuter','Commuter'],['parent','Parent or caregiver'],['exercise','Outdoor exerciser'],['older','Older adult'],['precaution','Extra health precautions']];
+return[h('section',{class:'card stack'},h('h2',{text:'Daily action planner'}),h('p',{class:'sm mut',text:'For '+S.loc.name+' ('+kindLabel()+'). Ticking items tracks what you did; it does not change pollution or a specific percentage of exposure.'}),h('div',{class:'prog',role:'progressbar','aria-valuemin':0,'aria-valuemax':items.length,'aria-valuenow':n,'aria-label':'Checklist progress'},h('i',{style:'width:'+(items.length?n/items.length*100:0)+'%'})),h('p',{class:'sm',text:n+' of '+items.length+' done'+(n===items.length?'. Back on the Today tab, nothing is left.':'.')}),n===items.length&&h('button',{class:'btn',onclick:()=>go('today'),text:'Return to dashboard'})),
+secs.map(s=>h('section',{class:'card stack'},h('h3',{text:s}),items.filter(x=>x.sec===s).map(x=>h('div',{class:'opt'},h('label',{class:'chk'},h('input',{type:'checkbox',checked:!!S.done[doneK(x.id)],onchange:e=>{S.done[doneK(x.id)]=e.target.checked;persist();render()}}),h('span',{},h('b',{text:x.action}))),h('p',{class:'sm',text:'Why: '+x.reason}),h('p',{class:'sm mut',text:'Data: '+x.data}),h('p',{class:'sm',text:'Practical benefit: '+x.benefit}),h('p',{class:'xs mut',text:'Limits: '+x.limit}))))),
+h('section',{class:'card stack'},h('h2',{text:'Optional profile'}),h('p',{class:'sm mut',text:'No medical details or home address are asked for. Stored only on this device.'}),
+h('div',{class:'row',role:'radiogroup','aria-label':'Role'},roles.map(([k,l])=>h('button',{class:'pill',role:'radio','aria-checked':String(p.role===k),onclick:()=>{p.role=k;persist();render()},text:l}))),
+h('div',{class:'grid2'},h('div',{},h('label',{for:'ch',text:'Commute hour (0-23)'}),h('input',{type:'number',id:'ch',min:0,max:23,value:p.commute,onchange:e=>{const v=parseInt(e.target.value,10);if(v>=0&&v<=23){p.commute=v;persist();render()}}})),h('div',{},h('label',{for:'eh',text:'Evening activity hour (0-23)'}),h('input',{type:'number',id:'eh',min:0,max:23,value:p.evening,onchange:e=>{const v=parseInt(e.target.value,10);if(v>=0&&v<=23){p.evening=v;persist();render()}}}))),
+h('div',{class:'grid2'},[['car','Car or ride share'],['bike','Bicycle'],['transit','Public transport'],['filter','Air cleaner at home'],['mobility','Accessibility need: short or step-free routes'],['budget','Tight budget (prefer low-cost actions)']].map(([k,l])=>h('label',{class:'chk'},h('input',{type:'checkbox',checked:!!p[k],onchange:e=>{p[k]=e.target.checked;persist();render()}}),l))))]}
+
+/* ---------- assistant ---------- */
+function ans(q){const s=q.toLowerCase(),c=cur(),a=c.us_aqi,li=catI(a),P=[],fu=[];const D=t=>P.push({k:'data',t}),G=(t,u)=>P.push({k:'gen',t,u});
+const line=()=>'Right now in '+S.loc.name+' ('+kindLabel()+'): US AQI '+fx(a)+(li!=null?' ('+CATS[li].n+')':'')+', PM2.5 '+fx(c.pm2_5,1)+' µg/m³.';
+const top=k=>{const e=bestOf(k);return e?e.o.n+' ('+STL[e.st].toLowerCase()+')':'none under your settings'};
+if(li==null&&/aqi|air|exercise|window|school|commute/.test(s)){D('I do not have a usable AQI reading, so I can\'t judge this. '+(S.status==='demo'?'The app is in demonstration mode.':''));G('Check your local official air-quality service.');return{P,fu}}
+if(/exercis|run|jog|workout|sport|gym|cycl/.test(s)){D(line());if(!/run|jog|walk|cycl|yoga|gym|indoor|hike/.test(s)){fu.push('Running or cycling','A brisk walk','Indoor workout');G('What kind of exercise do you mean? Harder exercise means more outdoor air is breathed in, so it changes the answer.')}
+D('For exercise, my rule-based rating currently puts "'+top('exercise')+'" first.'+(bestWindow()?' The cleanest forecast hour in the next 12 h is about '+bestWindow().t.slice(11)+' (US AQI '+bestWindow().aqi+').':''));G('Exertion raises breathing rate, which is why guidance suggests reducing prolonged or heavy exertion when AQI is high.','https://www.airnow.gov/air-quality-and-health/')}
+else if(/window|ventilat|fresh air|open.*(door|window)/.test(s)){D(line());D('For home ventilation, my rule-based rating puts "'+top('vent')+'" first.'+(bestWindow()?' Cleanest forecast hour soon: about '+bestWindow().t.slice(11)+'.':''));G('Brief airing helps dilute cooking fumes and CO₂, but outdoor particles also enter. I cannot know your indoor air without an indoor sensor.','https://www.epa.gov/indoor-air-quality-iaq')}
+else if(/school/.test(s)){D(line());D('For the school trip, "'+top('school')+'" rates best given your settings. Children count as a sensitive group, so one category more caution is applied.');G('Avoid idling vehicles at the school gate; it adds local emissions.');fu.push('Compare options on the Decide tab')}
+else if(/commut|exposure|way to|bus|walk|bike/.test(s)){D(line());D('For commuting, "'+top('commute')+'" rates best given your settings.');G('General practice: choose quieter streets or parks over main roads and avoid waiting beside idling traffic. This lowers personal exposure; it does not clean the air for others.')}
+else if(/family|child|kid|baby|severe|episode|smoke|wildfire|emergency|protect/.test(s)){D(line());G('During a severe episode, general public-health guidance is to: follow official local advice; limit time outdoors, especially strenuous activity; keep windows and doors closed; use a well-maintained air cleaner in one room; avoid adding indoor smoke (candles, frying, burning); and check on older or ill relatives. Get medical help for severe symptoms such as trouble breathing or chest pain.','https://www.airnow.gov/air-quality-and-health/')}
+else if(/pm.*aqi|aqi.*pm|difference|why.*aqi|what is aqi/.test(s)){D('Right now: PM2.5 is '+fx(c.pm2_5,1)+' µg/m³ and the overall US AQI is '+fx(a)+'.');G('PM2.5 is a concentration (µg/m³). The AQI turns each pollutant\'s concentration into a 0-500 score and reports the highest, so AQI can be driven by a different pollutant, and countries use different AQI scales. AirWise uses the US EPA scale only.','https://www.airnow.gov/aqi/aqi-basics/')}
+else if(/indoor|diy|cheap|expensive|filter|purif|dust|cook|box fan/.test(s)){D('Your outdoor US AQI is '+fx(a)+'. I do not measure indoor air.');G('Low-cost steps: use the cooker hood or open a window near the stove while cooking; avoid burning candles or incense when air is poor; damp-wipe dust rather than dry sweeping; take shoes off at the door; keep windows closed at peak outdoor hours and air out briefly at cleaner hours; replace HVAC filters on schedule. A portable air cleaner helps with particles but needs the right size and filter maintenance.','https://www.epa.gov/indoor-air-quality-iaq/guide-air-cleaners-home')}
+else if(/mask|n95|respirator|ffp2|kn95/.test(s)){D(line());G('General guidance: well-fitting respirators (such as N95, FFP2 or KN95) can reduce inhalation of fine particles when sealed on the face; cloth and surgical masks do not filter PM2.5 well. Fit, comfort and breathing effort matter, and people with heart or lung conditions should ask their clinician first.','https://www.airnow.gov/air-quality-and-health/')}
+else if(/why|cause|traffic|reason|source/.test(s)){D('The downloaded data contain pollutant concentrations and an AQI, but no source information.');G('I cannot say what caused a change. A rise in PM2.5 might relate to traffic, burning, weather or other factors, and I do not have the evidence to tell which.')}
+else if(/data|api|live|accurate|trust|where/.test(s)){D('Data status: '+kindLabel()+'. Observed '+ageText()+'.');G('Live data come from the Open-Meteo Air Quality API, which provides modeled estimates rather than a measurement at your exact street. Forecast hours are predictions.','https://open-meteo.com/en/docs/air-quality-api')}
+else if(/plan|today|what should i do|summary/.test(s)){D(line());D('Your next checklist item: '+((nextItem()||{}).action||'all done')+'.');fu.push('Open the daily plan')}
+else{G('I can answer questions about this location\'s air, exercise, ventilation, school or commute choices, severe pollution episodes, masks, and low-cost indoor air steps. I don\'t have a reliable answer to that question.');fu.push('Is it a good day to exercise outside?','Should I open my windows?')}
+return{P,fu}}
+function viewAsk(){const sug=['Is it a good day to exercise outside?','Should I open my windows?','How can I protect my family during a severe pollution episode?','What is the most practical way to reduce my exposure on the way to school?','Why is the AQI different from the PM2.5 reading?','Can I improve indoor air quality without expensive equipment?'];
+const send=t=>{t=String(t||'').trim().slice(0,300);if(!t)return;S.chat.push({r:'u',t});const r=ans(t);S.chat.push({r:'b',P:r.P,fu:r.fu});render();setTimeout(()=>{const i=document.getElementById('ci');i&&i.focus()},0)};
+const inp=h('input',{type:'text',id:'ci',maxlength:'300',placeholder:'Ask about the air near you'});
+return[h('section',{class:'card stack'},h('div',{class:'row sp'},h('h2',{text:'AirWise assistant'}),S.chat.length>0&&h('button',{class:'btn alt',onclick:()=>{S.chat=[];render()},text:'Reset conversation'})),
+h('p',{class:'sm mut',text:'This is a rule-based assistant that runs in your browser. No AI model is connected, and nothing you type is sent anywhere. "From your data" lines use the numbers on screen; "General guidance" lines are not computed from your data.'}),
+h('div',{class:'stack','aria-live':'polite'},S.chat.length===0&&h('p',{class:'sm',text:'Try a suggestion:'}),S.chat.map(m=>m.r==='u'?h('div',{class:'msg u',text:m.t}):h('div',{class:'msg b'},m.P.map(p=>h('div',{},h('span',{class:'tag '+p.k,text:p.k==='data'?'From your data':'General guidance'}),h('p',{text:p.t}),p.u&&h('a',{href:p.u,target:'_blank',rel:'noopener noreferrer',class:'xs',text:'Source: '+p.u}))),m.fu&&m.fu.length>0&&h('div',{class:'row'},m.fu.map(f=>h('button',{class:'pill',onclick:()=>f==='Open the daily plan'?go('plan'):f==='Compare options on the Decide tab'?go('decide'):send(f),text:f})))))),
+h('div',{class:'row'},sug.map(x=>h('button',{class:'pill',onclick:()=>send(x),text:x}))),
+h('form',{class:'row',style:'flex-wrap:nowrap',onsubmit:e=>{e.preventDefault();const v=inp.value;inp.value='';send(v)}},h('label',{class:'sr',for:'ci',text:'Your question'}),inp,h('button',{class:'btn',type:'submit',text:'Send'})))]}
+
+/* ---------- learn ---------- */
+function viewLearn(){const c=cur(),li=catI(c.us_aqi),hi=li!=null&&li>=2;
+const ind=S.indoorIn===''?null:parseFloat(S.indoorIn);
+return[h('section',{class:'card stack'},h('h2',{text:'Indoor air advisor'}),h('p',{class:'sm mut',text:'Indoor conditions below are inferred from outdoor data and general guidance. AirWise has no indoor sensor.'}),
+h('p',{text:li==null?'Outdoor AQI unavailable.':hi?'Outdoor air is '+CATS[li].n+'. Keep windows closed in the worst hours, air out briefly at a cleaner hour, and use a filter if you have one.':'Outdoor air is '+CATS[li].n+'. Normal ventilation is reasonable; ventilate while cooking.'}),
+ul(['Cooking fumes: use an extractor hood or open a window beside the stove.','Smoke and burning: avoid indoor smoking, incense and open fires; they add particles directly.','Dust: damp-wipe and vacuum with a good filter; avoid dry sweeping.','Air cleaner: choose one rated for your room size; replace filters on the maker\'s schedule.','Low cost: a well-fitted filter on a box fan is a commonly cited DIY option; read the EPA guide first.']),
+h('div',{},h('label',{for:'ind',text:'Optional: your own indoor PM2.5 sensor reading (µg/m³)'}),h('input',{type:'number',id:'ind',min:0,max:1000,step:'any',value:S.indoorIn,onchange:e=>{const v=parseFloat(e.target.value);S.indoorIn=(v>=0&&v<=1000)?String(v):'';render()}})),
+ind!=null&&h('p',{class:'sm',text:'User-entered measurement (not verified): indoor '+fx(ind,1)+' vs outdoor modeled '+fx(c.pm2_5,1)+' µg/m³ and WHO 24-hour guideline 15. One consumer-sensor reading does not describe average exposure.'})),
+h('section',{class:'card stack'},h('h2',{text:'Mobility comparison (qualitative)'}),h('p',{class:'sm mut',text:'No route times, exposure doses or emissions savings are calculated.'}),h('div',{class:'scroll'},h('table',{},h('thead',{},h('tr',{},['Mode','Breathing outdoor air','Safety and access notes','Emissions'].map(x=>h('th',{text:x})))),h('tbody',{},[['Walk','Whole trip; moderate breathing rate','Depends on footpaths and crossings; may not suit all mobility needs','None from the trip'],['Cycle','Whole trip; higher breathing rate','Depends on cycle lanes and traffic; needs a bike and ability','None from the trip'],['Public transport','Mostly stops and walking','Fixed timetables; accessibility varies by system','Lower per passenger than solo driving'],['Carpool','Short, enclosed','Needs coordination','Shared between riders'],['Drive alone','Short, enclosed','Flexible; parking and cost','Highest per person']].map(r=>h('tr',{},r.map((x,i)=>h(i?'td':'th',{text:x})))))))),
+h('section',{class:'card stack'},h('h2',{text:'Community action'}),h('p',{class:'sm',text:'Personal exposure reduction protects you. Emissions reduction needs many people or policy. One person\'s action will not on its own produce a measurable change in the neighbourhood AQI.'}),
+h('div',{class:'grid2'},h('div',{},h('h3',{text:'Reduce your own exposure'}),ul(['Change timing and routes','Use a filter at home','Check the forecast before outdoor sport'])),h('div',{},h('h3',{text:'Reduce emissions (collectively)'}),ul(['School no-idling zones and walking or cycling buses','Neighbourhood clean-commute or carpool campaigns','Avoid unnecessary vehicle idling','Avoid burning waste, leaves or wood when alternatives exist','Community education sessions and sharing official alerts','Household: maintain appliances, use efficient cooking, cut unnecessary car trips']))),),
+h('section',{class:'card stack'},h('h2',{text:'Sources and data'}),h('p',{class:'sm',text:'Data labels: LIVE (downloaded model analysis), FORECAST (future hours), DEMONSTRATION DATA (invented samples), UNAVAILABLE (not provided). AQI scale: US EPA only. Health notes are general guidance, not medical advice; follow local official advice and seek medical help for severe symptoms.'}),
+h('ul',{class:'t'},SRC.map(s=>h('li',{},h('a',{href:s[1],target:'_blank',rel:'noopener noreferrer',text:s[0]}),' ',h('span',{class:'xs mut',text:'— '+s[2]})))),
+h('p',{class:'xs mut',text:'This app has not had a security audit or clinical review.'})),
+h('section',{class:'card stack'},h('h2',{text:'Privacy'}),ul(['No account, no tracking, no analytics, no ads.','Network requests go only to open-meteo.com (air data and city search). They contain the city search text or rounded coordinates of the location you chose.','Your location is requested only if you press the button, and is rounded to 2 decimals.','Saved on this device only: location, optional profile, checklist ticks and saved decisions. No medical information is requested.','The assistant runs locally; your questions are not sent to any server.','No API keys are used in this page. A production backend would keep any keys on the server side.']),
+h('button',{class:'btn alt',onclick:()=>{store.clear();S.profile=Object.assign({},{role:'general',car:true,bike:false,transit:true,filter:false,mobility:false,budget:false,commute:8,evening:18});S.done={};S.savedDec=[];S.chat=[];S.flash='Saved data cleared.';render()},text:'Clear saved data'}),S.flash==='Saved data cleared.'&&h('p',{class:'sm',role:'status',text:S.flash}))]}
+
+/* ---------- shell ---------- */
+const ic=d=>{const s=svgN('svg',{viewBox:'0 0 24 24',fill:'none',stroke:'currentColor','stroke-width':2,'stroke-linecap':'round','stroke-linejoin':'round','aria-hidden':'true'});s.append(svgN('path',{d}));return s};
+const TABS=[['today','Today','M3 12l9-9 9 9M5 10v10h14V10'],['decide','Decide','M12 3v18M5 8l7-5 7 5M5 16l7 5 7-5'],['plan','Plan','M9 11l3 3 8-8M4 5h8M4 12h3M4 19h12'],['ask','Ask','M4 5h16v11H9l-5 4z'],['learn','Learn','M4 5a2 2 0 0 1 2-2h12v18H6a2 2 0 0 1-2-2zM8 7h6']];
+function go(t){S.tab=t;S.flash='';render();window.scrollTo(0,0);document.getElementById('main').focus({preventScroll:true})}
+function render(){const m=document.getElementById('main');const keep=document.activeElement&&document.activeElement.id;m.replaceChildren();
+try{const v=!S.data&&S.status!=='loading'?[]:S.tab==='today'?viewToday():(!S.data?[h('div',{class:'card',text:'Loading…'})]:S.tab==='decide'?viewDecide():S.tab==='plan'?viewPlan():S.tab==='ask'?viewAsk():viewLearn());m.append(...v.flat())}catch(e){m.append(h('div',{class:'card',role:'alert'},h('p',{text:'Something went wrong showing this section: '+e.message}),h('button',{class:'btn',onclick:()=>{S.tab='today';load(true)},text:'Reload'})))}
+const n=document.getElementById('nav');n.replaceChildren(...TABS.map(([k,l,d])=>h('button',{'aria-current':S.tab===k?'page':null,onclick:()=>go(k)},ic(d),l)));
+const b=document.getElementById('badge');b.replaceChildren(kindBadge());document.getElementById('live').textContent=S.status==='loading'?'Loading air quality data':kindLabel()+' data shown for '+S.loc.name;
+if(keep&&keep!=='main'){const e=document.getElementById(keep);e&&e.focus&&e.focus()}}
+render();load(false);
+</script>
+</body></html>
